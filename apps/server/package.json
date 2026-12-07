@@ -1,0 +1,16 @@
+{
+  "name": "@dp/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "微信云托管服务：牌桌 HTTP 接口与长轮询",
+  "main": "src/server.ts",
+  "scripts": {
+    "start": "node src/main.ts",
+    "test": "node --test --test-isolation=none test"
+  },
+  "dependencies": {
+    "@dp/engine": "*",
+    "@dp/protocol": "*"
+  }
+}

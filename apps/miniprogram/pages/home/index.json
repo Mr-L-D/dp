@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "德州扑克",
+  "usingComponents": {
+    "rules-modal": "/components/rules-modal/index"
+  }
+}

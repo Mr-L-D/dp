@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "牌桌",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "rules-modal": "/components/rules-modal/index"
+  }
+}

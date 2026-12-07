@@ -1,0 +1,14 @@
+{
+  "name": "@dp/engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "德州扑克规则引擎（纯函数，无平台依赖）",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test test"
+  }
+}

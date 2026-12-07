@@ -1,0 +1,22 @@
+{
+  "name": "dp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "德州扑克朋友私局：微信小程序 + 微信云托管",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "start": "node apps/server/src/main.ts",
+    "test": "node --test --test-isolation=none packages/engine/test apps/server/test",
+    "test:engine": "node --test --test-isolation=none packages/engine/test",
+    "test:server": "node --test --test-isolation=none apps/server/test",
+    "typecheck": "tsc -p packages/engine/tsconfig.json && tsc -p packages/protocol/tsconfig.json && tsc -p apps/server/tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^5.9.2"
+  }
+}

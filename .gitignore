@@ -1,0 +1,16 @@
+node_modules/
+.npm-cache/
+npm-cache/
+dist/
+build/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+miniprogram_npm/
+project.private.config.json

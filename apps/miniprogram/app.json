@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/table/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "德州扑克",
+    "navigationBarBackgroundColor": "#123c2f",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0b241c",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

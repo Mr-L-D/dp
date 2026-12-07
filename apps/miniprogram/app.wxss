@@ -1,0 +1,63 @@
+page {
+  background: #071912;
+  color: #eef5f1;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+view,
+text,
+input,
+button {
+  box-sizing: border-box;
+}
+
+button {
+  border: none;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  line-height: 2.6;
+  margin: 0;
+}
+
+button::after {
+  border: none;
+}
+
+/* 顶部提示，页面里用 utils/toast.js 触发 */
+.top-toast {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 20rpx);
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 82%;
+  padding: 14rpx 26rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  line-height: 1.4;
+  text-align: center;
+  color: #ffffff;
+  z-index: 100;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.35);
+  animation: toast-drop 0.22s ease both;
+  pointer-events: none;
+}
+
+.top-toast.error {
+  background: rgba(176, 52, 44, 0.94);
+}
+
+.top-toast.success {
+  background: rgba(30, 96, 66, 0.94);
+  border: 1rpx solid rgba(127, 224, 168, 0.4);
+}
+
+@keyframes toast-drop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -14rpx);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}

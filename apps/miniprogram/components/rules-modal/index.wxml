@@ -1,0 +1,16 @@
+<view wx:if="{{show}}" class="mask" bindtap="close">
+  <view class="panel" catchtap="noop">
+    <view class="head">
+      <text class="title">德州扑克玩法</text>
+      <view class="close" bindtap="close">✕</view>
+    </view>
+
+    <scroll-view class="body" scroll-y>
+      <block wx:for="{{sections}}" wx:key="index" wx:for-item="section">
+        <view class="section-title">{{section.title}}</view>
+        <view wx:for="{{section.items}}" wx:key="index" wx:for-item="line" class="line">{{line}}</view>
+      </block>
+      <view class="foot">仅限熟人娱乐 · 虚拟筹码 · 不涉及真实货币</view>
+    </scroll-view>
+  </view>
+</view>

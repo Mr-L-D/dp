@@ -1,0 +1,203 @@
+<view class="page">
+  <view class="subbar">
+    <text class="meta">盲注 {{blindText}}</text>
+    <text class="meta-dot">·</text>
+    <text class="meta">第 {{handNo}} 手</text>
+    <text class="street">{{streetText}}</text>
+  </view>
+
+  <view class="stage">
+    <view wx:if="{{turnText}}" class="log-panel {{myTurn ? 'is-mine' : ''}}">
+      <view class="log-head" bindtap="toggleBanner">
+        <view class="turn-dot {{myTurn ? 'is-mine' : 'is-waiting'}}"></view>
+        <text class="log-turn">{{turnText}}</text>
+        <text wx:if="{{!logOpen && lastActionText}}" class="log-last">{{lastActionText}}</text>
+        <text wx:if="{{countdown > 0}}" class="log-time">{{countdown}}s</text>
+        <text class="log-toggle">{{logOpen ? '收起' : '展开'}}</text>
+      </view>
+
+      <scroll-view
+        wx:if="{{logOpen && actionLog.length}}"
+        class="log-body"
+        scroll-y
+        scroll-into-view="{{logScrollInto}}"
+      >
+        <view
+          wx:for="{{actionLog}}"
+          wx:key="id"
+          id="log-{{item.id}}"
+          class="log-row {{item.kind}}"
+        >
+          <block wx:if="{{item.kind === 'street'}}">
+            <text class="log-street">{{item.action}}</text>
+          </block>
+          <block wx:else>
+            <text class="log-name">{{item.name}}</text>
+            <text class="log-action">{{item.action}}</text>
+            <text class="log-amount">{{item.amount}}</text>
+          </block>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="felt">
+      <view class="pot-box">
+        <view class="chip"></view>
+        <text class="pot">{{potText}}</text>
+        <text wx:if="{{currentBetText}}" class="pot-current">当前注 {{currentBetText}}</text>
+        <view wx:if="{{potGain}}" class="pot-gain">+{{potGain}}</view>
+      </view>
+
+      <view class="board">
+        <view wx:for="{{board}}" wx:key="index" style="animation-delay: {{index * 90}}ms" class="card board-card {{item.red ? 'red' : ''}} {{item.win ? 'win' : ''}}">
+          <text class="rank">{{item.text}}</text>
+          <text class="suit">{{item.suit}}</text>
+          <view wx:if="{{item.dim}}" class="card-veil"></view>
+        </view>
+        <view wx:for="{{emptySlots}}" wx:key="index" class="card board-card empty"></view>
+      </view>
+
+      <view wx:if="{{waiting}}" class="felt-waiting">
+        <text class="felt-waiting-title">等待朋友加入</text>
+        <text class="felt-waiting-code">{{code}}</text>
+        <text class="felt-waiting-tip">点右上角「邀请」发给朋友</text>
+      </view>
+    </view>
+
+    <view
+      wx:for="{{players}}"
+      wx:key="seat"
+      class="seat-node {{item.isMe ? 'is-self' : ''}} {{item.acting ? 'is-acting' : ''}} {{item.folded ? 'is-folded' : ''}} {{item.winner ? 'is-winner' : ''}} {{item.loser ? 'is-loser' : ''}} {{item.left ? 'is-left' : ''}}"
+      style="{{item.style}}"
+    >
+      <view wx:if="{{item.hasCards}}" class="seat-cards">
+        <block wx:if="{{item.hidden}}">
+          <view class="card small back"></view>
+          <view class="card small back"></view>
+        </block>
+        <block wx:else>
+          <view wx:for="{{item.cards}}" wx:for-item="c" wx:key="index" style="animation-delay: {{index * 90}}ms" class="card small {{c.red ? 'red' : ''}} {{c.win ? 'win' : ''}}">
+            <text class="rank">{{c.text}}</text>
+            <text class="suit">{{c.suit}}</text>
+            <view wx:if="{{c.dim}}" class="card-veil"></view>
+          </view>
+        </block>
+      </view>
+
+      <view class="seat-who">
+        <view class="avatar" style="background: {{item.avatarColor}}">{{item.initial}}</view>
+        <view class="seat-meta">
+          <text class="seat-name">{{item.nickname}}</text>
+          <text class="seat-stack">{{item.stackText}}</text>
+        </view>
+      </view>
+
+      <view class="seat-tags">
+        <text wx:if="{{item.isMe}}" class="tag me">我</text>
+        <text wx:if="{{item.left}}" class="tag">离座</text>
+        <text wx:if="{{item.isDealer}}" class="tag dealer">庄</text>
+        <text wx:if="{{item.isSB}}" class="tag smallblind">小盲 {{smallBlindText}}</text>
+        <text wx:if="{{item.isBB}}" class="tag bigblind">大盲 {{bigBlindText}}</text>
+        <text wx:if="{{item.folded}}" class="tag">弃牌</text>
+        <text wx:if="{{item.allIn}}" class="tag allin">ALL IN</text>
+        <text wx:if="{{item.acting}}" class="tag turn">{{countdown}}s</text>
+      </view>
+
+      <text wx:if="{{item.handLabel}}" class="hand-label {{item.winner ? 'win' : ''}}">{{item.handLabel}}</text>
+
+      <view wx:if="{{item.gain}}" class="gain">+{{item.gain}}</view>
+      <view wx:if="{{item.loss}}" class="loss">-{{item.loss}}</view>
+    </view>
+
+    <view wx:if="{{resultText}}" class="result">
+      <view class="result-title">本手结果</view>
+      <text class="result-body">{{resultText}}</text>
+      <view wx:if="{{pausedBy}}" class="next-row">
+        <text class="paused-text">{{pausedByName}} 暂停了牌局</text>
+      </view>
+      <view wx:elif="{{nextHandIn > 0}}" class="next-row">
+        <text class="next-hand">{{nextHandIn}} 秒后开始下一手</text>
+        <view class="mini-btn" bindtap="onPause">暂停</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="actionbar">
+    <block wx:if="{{myTurn}}">
+      <view class="row">
+        <button class="btn ghost-dark" bindtap="onFold">弃牌</button>
+        <button wx:if="{{legal.canCheck}}" class="btn" bindtap="onCheck">过牌</button>
+        <button wx:else class="btn" bindtap="onCall">跟注 {{callText}}</button>
+        <button wx:if="{{canRaise}}" class="btn gold" bindtap="openRaise">加注</button>
+        <button class="btn danger" bindtap="onAllIn">全下</button>
+      </view>
+    </block>
+    <block wx:elif="{{canResume}}">
+      <button class="btn gold" bindtap="onResume">继续</button>
+    </block>
+    <block wx:elif="{{canStart}}">
+      <button class="btn gold" bindtap="onStart">开始牌局</button>
+    </block>
+    <block wx:elif="{{canTakeSeat}}">
+      <button class="btn gold" bindtap="onTakeSeat">入座</button>
+    </block>
+    <block wx:else>
+      <view class="hint">{{hint}}</view>
+    </block>
+  </view>
+
+  <view wx:if="{{moreOpen && mine}}" class="mask" bindtap="closeMore">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-title">牌桌操作</view>
+      <button class="btn sheet-btn" open-type="share" bindtap="closeMore">邀请好友</button>
+      <button wx:if="{{!mine.left && mine.stack === 0}}" class="btn sheet-btn" bindtap="onRebuy">补充筹码</button>
+      <button wx:if="{{!mine.left}}" class="btn sheet-btn" bindtap="onToggleSitOut">{{mine.sittingOut ? '取消坐出' : '坐出（下把不发牌）'}}</button>
+      <button wx:if="{{mine.left}}" class="btn sheet-btn gold" bindtap="onResit">回到座位</button>
+      <button wx:if="{{!mine.left}}" class="btn sheet-btn danger" bindtap="onStand">离座</button>
+      <button class="btn sheet-btn" bindtap="openRules">玩法规则</button>
+      <button class="btn sheet-btn ghost-dark" bindtap="closeMore">取消</button>
+    </view>
+  </view>
+
+  <view wx:if="{{raiseOpen}}" class="mask" bindtap="closeRaise">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-title">加注到</view>
+
+      <view class="raise-input-row">
+        <view class="step-btn" data-delta="-1" bindtap="onRaiseStep">−</view>
+        <input
+          class="raise-input"
+          type="number"
+          value="{{raiseValue}}"
+          bindinput="onRaiseInput"
+        />
+        <view class="step-btn" data-delta="1" bindtap="onRaiseStep">+</view>
+      </view>
+      <view class="raise-range">最小 {{raiseMin}} · 最大 {{raiseMax}}</view>
+
+      <view class="preset-row">
+        <view class="preset" data-to="{{raiseMin}}" bindtap="setRaise">最小</view>
+        <view class="preset" data-to="{{halfPotTo}}" bindtap="setRaise">½ 池</view>
+        <view class="preset" data-to="{{potTo}}" bindtap="setRaise">满池</view>
+        <view class="preset" data-to="{{raiseMax}}" bindtap="setRaise">全下</view>
+      </view>
+
+      <view class="row">
+        <button class="btn ghost-dark" bindtap="closeRaise">取消</button>
+        <button class="btn gold" bindtap="confirmRaise">确认加注</button>
+      </view>
+    </view>
+  </view>
+
+  <view
+    class="fab"
+    style="left: {{fabLeft}}px; top: {{fabTop}}px;"
+    catchtouchstart="onFabStart"
+    catchtouchmove="onFabMove"
+    catchtouchend="onFabEnd"
+  >操作</view>
+
+  <view wx:if="{{toastMessage}}" class="top-toast {{toastType}}">{{toastMessage}}</view>
+
+  <rules-modal show="{{rulesOpen}}" bind:close="closeRules" />
+</view>

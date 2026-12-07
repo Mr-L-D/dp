@@ -1,0 +1,14 @@
+{
+  "name": "@dp/protocol",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "小程序与云托管服务之间的 HTTP 协议类型",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@dp/engine": "*"
+  }
+}
